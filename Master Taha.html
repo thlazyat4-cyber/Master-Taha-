@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Master Taha - شركة تطوير الويب العربي الأخلاقي</title>
+    <style>
+        /* التصميم العام 3D الفاخر بنسبة 9:16 */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #050505;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 10px;
+            color: #ffffff;
+        }
+
+        .app-frame {
+            width: 100%;
+            max-width: 405px;
+            height: 720px;
+            aspect-ratio: 9 / 16;
+            background: linear-gradient(145deg, #111111, #000000);
+            border: 2px solid #d4af37;
+            border-radius: 24px;
+            box-shadow: 0 20px 50px rgba(212, 175, 55, 0.25), inset 0 0 15px rgba(212, 175, 55, 0.1);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* الشريط العلوي ذهبي لامع بخط أبيض */
+        .top-bar {
+            background: linear-gradient(135deg, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+            color: #ffffff;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+            padding: 10px 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            border-bottom: 2px solid #fff3b0;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+            z-index: 10;
+        }
+
+        /* شعار الشركة بحجم 1.1 */
+        .top-bar img.logo {
+            height: 44px;
+            width: auto;
+            border-radius: 8px;
+            border: 1.5px solid #ffffff;
+            transform: scale(1.1);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+        }
+
+        .top-bar h1 {
+            font-size: 1.2rem;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+
+        /* محتوى الشاشات - خلفية سفلية سوداء بخط أبيض */
+        .screen-container {
+            flex: 1;
+            background-color: #000000;
+            color: #ffffff;
+            padding: 18px 14px;
+            overflow-y: auto;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            perspective: 1000px;
+        }
+
+        .screen-container.active {
+            display: flex;
+            animation: flipIn3D 0.5s ease-out forwards;
+        }
+
+        @keyframes flipIn3D {
+            0% {
+                opacity: 0;
+                transform: rotateY(20deg) scale(0.95);
+            }
+            100% {
+                opacity: 1;
+                transform: rotateY(0deg) scale(1);
+            }
+        }
+
+        .screen-title {
+            font-size: 1.15rem;
+            color: #fcf6ba;
+            margin-bottom: 14px;
+            text-align: center;
+            border-bottom: 1px solid #d4af37;
+            padding-bottom: 6px;
+            width: 100%;
+            text-shadow: 0 0 8px rgba(212, 175, 55, 0.5);
+        }
+
+        /* تنسيق الحقول: عرض 120px وارتفاع 50px ومسافة 5px */
+        .form-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            width: 100%;
+            margin-bottom: 10px;
+        }
+
+        .field-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 5px;
+        }
+
+        .field-box label {
+            font-size: 0.72rem;
+            color: #fcf6ba;
+            margin-bottom: 3px;
+            text-align: center;
+        }
+
+        input, select, textarea {
+            width: 120px;
+            height: 50px;
+            margin: 5px;
+            padding: 5px 8px;
+            background: #141414;
+            color: #ffffff;
+            border: 1.5px solid #d4af37;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            text-align: center;
+            box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.8), 0 2px 5px rgba(212, 175, 55, 0.15);
+            transition: all 0.2s ease;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #ffffff;
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.6);
+        }
+
+        textarea {
+            resize: none;
+            font-size: 0.75rem;
+        }
+
+        /* تنسيق الأزرار: عرض 120px وارتفاع 50px ومسافة 5px، ذهبي لامع بخط أبيض */
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            width: 100%;
+            margin-top: 8px;
+        }
+
+        button {
+            width: 120px;
+            height: 50px;
+            margin: 5px;
+            background: linear-gradient(135deg, #bf953f, #e8c872, #b38728, #aa771c);
+            color: #ffffff;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+            border: 1px solid #fff3b0;
+            border-radius: 10px;
+            font-size: 0.78rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.5);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.55);
+        }
+
+        button:active {
+            transform: translateY(1px);
+        }
+
+        /* عرض أيقونة العلم بنسبة 3.2 بجانب اسم الدولة */
+        .country-preview {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin: 6px 0;
+            min-height: 36px;
+            padding: 4px 10px;
+            background: rgba(212, 175, 55, 0.08);
+            border-radius: 8px;
+            border: 1px dashed #d4af37;
+            width: 90%;
+        }
+
+        .flag-icon {
+            height: 32px;
+            width: auto;
+            border-radius: 4px;
+            border: 1px solid #ffffff;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.6);
+        }
+
+        .info-card {
+            background: linear-gradient(145deg, #1a1a1a, #0a0a0a);
+            border: 1px solid #d4af37;
+            border-radius: 12px;
+            padding: 12px;
+            width: 95%;
+            margin-bottom: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.7);
+            font-size: 0.85rem;
+            line-height: 1.7;
+            text-align: center;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+            padding: 6px 4px;
+            font-size: 0.82rem;
+        }
+
+        .info-row span:first-child {
+            color: #fcf6ba;
+            font-weight: bold;
+        }
+
+        .badge-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px;
+            margin: 12px 0;
+        }
+
+        .badge {
+            background: rgba(212, 175, 55, 0.15);
+            border: 1px solid #d4af37;
+            color: #fcf6ba;
+            padding: 6px 10px;
+            border-radius: 8px;
+            font-size: 0.78rem;
+            font-weight: bold;
+        }
+
+        .note-box {
+            background: rgba(191, 149, 63, 0.12);
+            border-right: 3px solid #d4af37;
+            padding: 8px;
+            font-size: 0.76rem;
+            color: #f5e6ab;
+            margin: 8px 0;
+            width: 95%;
+            text-align: right;
+            line-height: 1.5;
+        }
+
+        .plan-details {
+            background: #141414;
+            border: 1px solid #d4af37;
+            border-radius: 8px;
+            padding: 8px;
+            width: 95%;
+            font-size: 0.76rem;
+            margin: 5px 0;
+            text-align: center;
+            color: #ffffff;
+        }
+
+        .hidden-file {
+            display: none;
+        }
+
+        #toast {
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #bf953f, #aa771c);
+            color: #fff;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            border: 1px solid #fff;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.8);
+            display: none;
+            z-index: 100;
+            text-align: center;
+            width: 85%;
+        }
+
+        .footer-bar {
+            background: #000000;
+            color: #ffffff;
+            text-align: center;
+            padding: 6px;
+            font-size: 0.65rem;
+            border-top: 1px solid rgba(212, 175, 55, 0.4);
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-frame">
+    <!-- الشريط العلوي -->
+    <header class="top-bar">
+        <img src="https://i.postimg.cc/vTxskPsz/Master-Taha-MT.jpg" alt="Master Taha Logo" class="logo">
+        <h1>Master Taha</h1>
+    </header>
+
+    <!-- 1. صفحة إنشاء حساب -->
+    <section id="screen-register" class="screen-container active">
+        <h2 class="screen-title">إنشاء حساب - ادخل معلوماتك</h2>
+        <div class="form-grid">
+            <div class="field-box">
+                <label>اسم المستخدم</label>
+                <input type="text" id="reg-user" placeholder="اسم المستخدم">
+            </div>
+            <div class="field-box">
+                <label>كلمة المرور</label>
+                <input type="password" id="reg-pass" placeholder="كلمة المرور">
+            </div>
+            <div class="field-box">
+                <label>رقم الهاتف</label>
+                <input type="tel" id="reg-phone" placeholder="رقم الهاتف">
+            </div>
+            <div class="field-box">
+                <label>الدولة العربية</label>
+                <select id="reg-country" onchange="handleCountryChange('reg')"></select>
+            </div>
+            <div class="field-box">
+                <label>المدينة</label>
+                <select id="reg-city"></select>
+            </div>
+        </div>
+        <div class="country-preview" id="reg-flag-preview"></div>
+        <div class="btn-group">
+            <button onclick="registerAccount()">إنشاء حساب</button>
+            <button onclick="triggerRestore()">استرجاع حساب</button>
+        </div>
+        <input type="file" id="restore-file-input" class="hidden-file" accept=".txt" onchange="restoreFromFile(event)">
+        <div class="btn-group">
+            <button onclick="showScreen('screen-login')">لدي حساب؟ دخول</button>
+        </div>
+    </section>
+
+    <!-- 2. صفحة تسجيل الدخول -->
+    <section id="screen-login" class="screen-container">
+        <h2 class="screen-title">تسجيل الدخول</h2>
+        <div class="form-grid" style="flex-direction: column; align-items: center;">
+            <div class="field-box">
+                <label>اسم المستخدم</label>
+                <input type="text" id="login-user" placeholder="اسم المستخدم">
+            </div>
+            <div class="field-box">
+                <label>كلمة المرور</label>
+                <input type="password" id="login-pass" placeholder="كلمة المرور">
+            </div>
+        </div>
+        <div class="btn-group">
+            <button onclick="loginAccount()">تسجيل دخول</button>
+            <button onclick="showScreen('screen-register')">إنشاء حساب</button>
+        </div>
+    </section>
+
+    <!-- 3. صفحة التحكم -->
+    <section id="screen-dashboard" class="screen-container">
+        <h2 class="screen-title">صفحة التحكم الرئيسية</h2>
+        <div class="btn-group">
+            <button onclick="openMyInfo()">صفحة معلوماتي</button>
+            <button onclick="showScreen('screen-contact')">صفحة تواصل معنا</button>
+            <button onclick="showScreen('screen-about')">صفحة من نحن</button>
+            <button onclick="openOrderScreen()">صفحة طلب مشروع</button>
+            <button onclick="openSecurityScreen()">إعدادات الأمن</button>
+        </div>
+        <div class="btn-group" style="margin-top: 25px;">
+            <button onclick="logoutAccount()">تسجيل خروج</button>
+        </div>
+    </section>
+
+    <!-- 4. صفحة معلوماتي -->
+    <section id="screen-myinfo" class="screen-container">
+        <h2 class="screen-title">معلوماتي الشخصية</h2>
+        <div class="info-card" id="myinfo-details"></div>
+        <div class="btn-group">
+            <button onclick="showScreen('screen-dashboard')">رجوع</button>
+            <button onclick="downloadInfoTxt()">تحميل ملف معلوماتك</button>
+        </div>
+    </section>
+
+    <!-- 5. صفحة تواصل معنا -->
+    <section id="screen-contact" class="screen-container">
+        <h2 class="screen-title">تواصل معنا</h2>
+        <div class="info-card">
+            <p style="color:#fcf6ba; font-weight:bold;">رقم هاتف 1: 0982944894</p>
+            <button onclick="callNumber('0982944894')">اتصال</button>
+            <hr style="border-color: rgba(212,175,55,0.3); margin: 10px 0;">
+            <p style="color:#fcf6ba; font-weight:bold;">رقم هاتف ثاني: 0959570730</p>
+            <button onclick="callNumber('0959570730')">اتصال</button>
+        </div>
+        <div class="info-card">
+            شركة رقمية <strong>Master Taha</strong> لتطوير مواقع الويب العربي الأخلاقي.<br>
+            شركتنا فقط تدعم الدول العربية 22 أمة، الدول الأجنبية غير مسموح أبداً.
+        </div>
+        <div class="btn-group">
+            <button onclick="showScreen('screen-dashboard')">رجوع</button>
+        </div>
+    </section>
+
+    <!-- 6. صفحة من نحن -->
+    <section id="screen-about" class="screen-container">
+        <h2 class="screen-title">من نحن</h2>
+        <div class="info-card">
+            <h3 style="color:#fcf6ba; margin-bottom:8px;">معلومات شركة رقمية Master Taha</h3>
+            <p>
+                نحن شركة رقمية <strong>Master Taha</strong> لتطوير مواقع الويب العربي الأخلاقي.
+                شركتنا فقط تدعم الدول العربية 22 أمة، الدول الأجنبية غير مسموح أبداً.
+            </p>
+        </div>
+        <div class="badge-grid">
+            <span class="badge">[ثقة]</span>
+            <span class="badge">[أمان]</span>
+            <span class="badge">[سرعة]</span>
+            <span class="badge">[أسعار منافسة بين شركات عربية]</span>
+        </div>
+        <div class="btn-group">
+            <button onclick="showScreen('screen-dashboard')">رجوع</button>
+        </div>
+    </section>
+
+    <!-- 7. صفحة طلب مشروع -->
+    <section id="screen-order" class="screen-container">
+        <h2 class="screen-title">طلب مشروع جديد</h2>
+        <div class="form-grid">
+            <div class="field-box">
+                <label>وصف مشروعك</label>
+                <textarea id="order-desc" placeholder="وصف مشروعك..."></textarea>
+            </div>
+            <div class="field-box">
+                <label>ميزات مشروعك</label>
+                <textarea id="order-features" placeholder="ميزات مشروعك..."></textarea>
+            </div>
+            <div class="field-box">
+                <label>نوع المشروع</label>
+                <select id="order-type" onchange="updatePlanDetails()">
+                    <option value="small">مشروع صغير</option>
+                    <option value="medium">مشروع متوسط</option>
+                    <option value="large">مشروع كبير</option>
+                </select>
+            </div>
+            <div class="field-box">
+                <label>الدولة العربية</label>
+                <select id="order-country" onchange="handleCountryChange('order')"></select>
+            </div>
+            <div class="field-box">
+                <label>المدينة</label>
+                <select id="order-city"></select>
+            </div>
+        </div>
+        <div class="plan-details" id="plan-info-box"></div>
+        <div class="country-preview" id="order-flag-preview"></div>
+        <div class="note-box">
+            ملاحظة دفع: ل.س فقط لدولة سوريا، أما الدول العربية الـ 21 فيتم الدفع بعملة USDT للتواصل عبر صفحة تواصل معنا.
+        </div>
+        <div class="btn-group">
+            <button onclick="sendWhatsAppOrder()">إرسال طلب</button>
+            <button onclick="showScreen('screen-dashboard')">رجوع</button>
+        </div>
+    </section>
+
+    <!-- 8. صفحة إعدادات الأمن -->
+    <section id="screen-security" class="screen-container">
+        <h2 class="screen-title">إعدادات الأمن - تعديل المعلومات</h2>
+        <div class="form-grid">
+            <div class="field-box">
+                <label>اسم المستخدم</label>
+                <input type="text" id="sec-user" placeholder="اسم جديد">
+            </div>
+            <div class="field-box">
+                <label>كلمة المرور</label>
+                <input type="password" id="sec-pass" placeholder="كلمة جديدة">
+            </div>
+            <div class="field-box">
+                <label>رقم الهاتف</label>
+                <input type="tel" id="sec-phone" placeholder="رقم جديد">
+            </div>
+            <div class="field-box">
+                <label>الدولة العربية</label>
+                <select id="sec-country" onchange="handleCountryChange('sec')"></select>
+            </div>
+            <div class="field-box">
+                <label>المدينة</label>
+                <select id="sec-city"></select>
+            </div>
+        </div>
+        <div class="country-preview" id="sec-flag-preview"></div>
+        <div class="btn-group">
+            <button onclick="saveSecurityInfo()">حفظ معلومات جديد</button>
+            <button onclick="showScreen('screen-dashboard')">رجوع</button>
+        </div>
+    </section>
+
+    <div id="toast"></div>
+    <footer class="footer-bar">
+        Master Taha © 2026 | للدول العربية 22 فقط
+    </footer>
+</div>
+
+<script>
+    // مفاتيح التخزين المحلي والنسخة الاحتياطية
+    const STORAGE_KEY = 'masterTahaUser_v1';
+    const BACKUP_KEY  = 'masterTahaUser_backup_v1';
+
+    // بيانات الدول العربية الـ 22 مع روابط الأعلام والمدن
+    const arabCountries = [
+        { name: "سوريا", flag: "https://i.postimg.cc/KkQhCKsq/Flag-of-Syria-(2025-)-svg.png", cities: ["حلب", "دمشق", "حمص", "اللاذقية", "حماة", "طرطوس", "إدلب", "دير الزور"] },
+        { name: "الجزائر", flag: "https://i.postimg.cc/cgTGPKbd/Flag-of-Algeria-svg.png", cities: ["الجزائر العاصمة", "وهران", "قسنطينة", "عنابة", "سطيف"] },
+        { name: "البحرين", flag: "https://i.postimg.cc/r0g27dPc/Flag-of-Bahrain-svg.png", cities: ["المنامة", "المحرق", "الرفاع", "مدينة حمد"] },
+        { name: "جيبوتي", flag: "https://i.postimg.cc/xJgVBkFF/Flag-of-Djibouti-svg.png", cities: ["جيبوتي", "علي صبيح", "تاجورة", "أوبوك"] },
+        { name: "مصر", flag: "https://i.postimg.cc/QKtZDXRR/Flag-of-Egypt-svg.png", cities: ["القاهرة", "الإسكندرية", "الجيزة", "المنصورة", "أسوان"] },
+        { name: "العراق", flag: "https://i.postimg.cc/62zxF71P/Flag-of-Iraq-svg.png", cities: ["بغداد", "البصرة", "الموصل", "أربيل", "النجف", "كربلاء"] },
+        { name: "الأردن", flag: "https://i.postimg.cc/k6wPLVhw/Flag-of-Jordan-svg.png", cities: ["عمان", "إربد", "الزرقاء", "العقبة"] },
+        { name: "الكويت", flag: "https://i.postimg.cc/WFScxDHc/Flag-of-Kuwait-svg.png", cities: ["مدينة الكويت", "حولي", "الأحمدي", "الجهراء"] },
+        { name: "لبنان", flag: "https://i.postimg.cc/qhQHWt5J/Flag-of-Lebanon-svg.png", cities: ["بيروت", "طرابلس", "صيدا", "صور"] },
+        { name: "ليبيا", flag: "https://i.postimg.cc/R6Gx23bd/Flag-of-Libya-svg.png", cities: ["طرابلس", "بنغازي", "مصراتة", "سبها"] },
+        { name: "موريتانيا", flag: "https://i.postimg.cc/ft5Q13rW/Flag-of-Mauritania-svg.png", cities: ["نواكشوط", "نواذيبو", "كيفه", "روصو"] },
+        { name: "المغرب", flag: "https://i.postimg.cc/bDLf4GFW/Flag-of-Morocco-svg.png", cities: ["الرباط", "الدار البيضاء", "مراكش", "فاس", "طنجة"] },
+        { name: "عُمان", flag: "https://i.postimg.cc/ft5Q13gF/Flag-of-Oman-svg.png", cities: ["مسقط", "صلالة", "صحار", "نزوى"] },
+        { name: "فلسطين", flag: "https://i.postimg.cc/hzMRNJ3C/Flag-of-Palestine-svg.png", cities: ["القدس", "غزة", "رام الله", "نابلس", "الخليل"] },
+        { name: "قطر", flag: "https://i.postimg.cc/tZDG81mK/Flag-of-Qatar-svg.png", cities: ["الدوحة", "الريان", "الوكرة", "الخور"] },
+        { name: "السعودية", flag: "https://i.postimg.cc/BLNfR8V4/Flag-of-Saudi-Arabia-svg.png", cities: ["الرياض", "جدة", "مكة المكرمة", "المدينة المنورة", "الدمام"] },
+        { name: "الصومال", flag: "https://i.postimg.cc/R6Gx23D5/Flag-of-Somalia-svg.png", cities: ["مقديشو", "هرجيسا", "بوساسو", "كسمايو"] },
+        { name: "السودان", flag: "https://i.postimg.cc/N9bvZyzg/Flag-of-Sudan-svg.png", cities: ["الخرطوم", "أم درمان", "بورتسودان", "ود مدني"] },
+        { name: "جزر القمر", flag: "https://i.postimg.cc/Q9SZvBnf/Flag-of-the-Comoros-svg.png", cities: ["موروني", "موتسامودو", "فومبوني"] },
+        { name: "الإمارات", flag: "https://i.postimg.cc/62zxF71b/Flag-of-the-United-Arab-Emirates-svg.png", cities: ["أبوظبي", "دبي", "الشارقة", "عجمان", "العين"] },
+        { name: "تونس", flag: "https://i.postimg.cc/JDKCSydS/Flag-of-Tunisia-svg.png", cities: ["تونس العاصمة", "صفاقس", "سوسة", "القيروان"] },
+        { name: "اليمن", flag: "https://i.postimg.cc/vgXwC1S3/Flag-of-Yemen-svg.png", cities: ["صنعاء", "عدن", "تعز", "حضرموت"] }
+    ];
+
+    let currentUser = null;
+
+    function loadSavedUser() {
+        for (const key of [STORAGE_KEY, BACKUP_KEY]) {
+            try {
+                const raw = localStorage.getItem(key);
+                if (!raw) continue;
+                const parsed = JSON.parse(raw);
+                if (parsed && parsed.username && parsed.password) {
+                    return parsed;
+                }
+            } catch (_) {}
+        }
+        return null;
+    }
+
+    function saveUserToStorage(userObj) {
+        currentUser = userObj;
+        const raw = JSON.stringify(userObj);
+        localStorage.setItem(STORAGE_KEY, raw);
+        localStorage.setItem(BACKUP_KEY, raw);
+    }
+
+    const projectPlans = {
+        small: { title: "مشروع صغير", pages: "صفحة واحدة", price: "250 ل.س / 20 USDT", duration: "2 يوم أو 3 أيام" },
+        medium: { title: "مشروع متوسط", pages: "5 صفحات", price: "2000 ل.س / 100 USDT", duration: "5 أيام أو 8 أيام" },
+        large: { title: "مشروع كبير", pages: "10 صفحات", price: "4000 ل.س / 250 USDT", duration: "10 أيام أو 15 يوماً" }
+    };
+
+    window.onload = function () {
+        ['reg', 'order', 'sec'].forEach(prefix => {
+            const select = document.getElementById(`${prefix}-country`);
+            select.innerHTML = '';
+            arabCountries.forEach((c, idx) => {
+                const opt = document.createElement('option');
+                opt.value = c.name;
+                opt.textContent = c.name;
+                if (idx === 0) opt.selected = true;
+                select.appendChild(opt);
+            });
+            handleCountryChange(prefix);
+        });
+        updatePlanDetails();
+
+        // استرجاع الحساب تلقائياً ما لم تُمسح بيانات المتصفح
+        currentUser = loadSavedUser();
+        if (currentUser) {
+            document.getElementById('login-user').value = currentUser.username;
+            showScreen('screen-login');
+            showToast("تم العثور على حسابك المحفوظ. أدخل كلمة المرور للدخول.");
+        }
+    };
+
+    function showToast(msg) {
+        const toast = document.getElementById('toast');
+        toast.textContent = msg;
+        toast.style.display = 'block';
+        setTimeout(() => { toast.style.display = 'none'; }, 3000);
+    }
+
+    function showScreen(screenId) {
+        document.querySelectorAll('.screen-container').forEach(s => s.classList.remove('active'));
+        document.getElementById(screenId).classList.add('active');
+    }
+
+    function handleCountryChange(prefix, selectedCity = null) {
+        const countryName = document.getElementById(`${prefix}-country`).value;
+        const country = arabCountries.find(c => c.name === countryName);
+        if (!country) return;
+
+        const citySelect = document.getElementById(`${prefix}-city`);
+        citySelect.innerHTML = '';
+        country.cities.forEach(city => {
+            const opt = document.createElement('option');
+            opt.value = city;
+            opt.textContent = city;
+            if (selectedCity && selectedCity === city) opt.selected = true;
+            citySelect.appendChild(opt);
+        });
+
+        const preview = document.getElementById(`${prefix}-flag-preview`);
+        preview.innerHTML = `<img src="${country.flag}" alt="${country.name}" class="flag-icon"> <span>${country.name}</span>`;
+    }
+
+    function updatePlanDetails() {
+        const type = document.getElementById('order-type').value;
+        const plan = projectPlans[type];
+        document.getElementById('plan-info-box').innerHTML =
+            `<strong>${plan.title}</strong> (${plan.pages})<br>مبلغ الدفع: ${plan.price}<br>مدة التسليم: ${plan.duration}`;
+    }
+
+    function registerAccount() {
+        const username = document.getElementById('reg-user').value.trim();
+        const password = document.getElementById('reg-pass').value.trim();
+        const phone = document.getElementById('reg-phone').value.trim();
+        const country = document.getElementById('reg-country').value;
+        const city = document.getElementById('reg-city').value;
+
+        if (!username || !password || !phone) {
+            showToast("يرجى تعبئة جميع الحقول المطلوبة!");
+            return;
+        }
+
+        saveUserToStorage({ username, password, phone, country, city });
+        document.getElementById('login-user').value = username;
+        document.getElementById('login-pass').value = '';
+        showToast("تم إنشاء الحساب وحفظه! سجل دخولك الآن.");
+        showScreen('screen-login');
+    }
+
+    function triggerRestore() {
+        document.getElementById('restore-file-input').click();
+    }
+
+    function restoreFromFile(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = function (e) {
+            const content = e.target.result;
+            const userMatch = content.match(/اسم المستخدم:\s*(.+)/);
+            const passMatch = content.match(/كلمة المرور:\s*(.+)/);
+            const phoneMatch = content.match(/رقم الهاتف:\s*(.+)/);
+            const countryMatch = content.match(/الدولة العربية:\s*(.+)/);
+            const cityMatch = content.match(/المدينة:\s*(.+)/);
+
+            if (userMatch && passMatch) {
+                const restored = {
+                    username: userMatch[1].trim(),
+                    password: passMatch[1].trim(),
+                    phone: phoneMatch ? phoneMatch[1].trim() : "",
+                    country: countryMatch ? countryMatch[1].trim() : "سوريا",
+                    city: cityMatch ? cityMatch[1].trim() : "حلب"
+                };
+                saveUserToStorage(restored);
+                document.getElementById('login-user').value = restored.username;
+                document.getElementById('login-pass').value = restored.password;
+                showToast("تم استرجاع الحساب وحفظه بنجاح!");
+                showScreen('screen-login');
+            } else {
+                showToast("صيغة ملف الاسترجاع غير صحيحة!");
+            }
+        };
+        reader.readAsText(file);
+        event.target.value = '';
+    }
+
+    function loginAccount() {
+        const u = document.getElementById('login-user').value.trim();
+        const p = document.getElementById('login-pass').value.trim();
+        const saved = loadSavedUser();
+
+        if (!saved) {
+            showToast("لا يوجد حساب محفوظ! أنشئ حساباً أو استرجعه بملف txt.");
+            return;
+        }
+
+        currentUser = saved;
+        if (u === saved.username && p === saved.password) {
+            showToast("أهلاً بك في لوحة تحكم Master Taha!");
+            showScreen('screen-dashboard');
+        } else {
+            showToast("اسم المستخدم أو كلمة المرور غير صحيحة!");
+        }
+    }
+
+    function logoutAccount() {
+        document.getElementById('login-pass').value = '';
+        showScreen('screen-login');
+        showToast("تم تسجيل الخروج (الحساب يبقى محفوظاً حتى مسح بيانات المتصفح).");
+    }
+
+    function openMyInfo() {
+        const user = loadSavedUser() || currentUser;
+        if (!user) return;
+        currentUser = user;
+        const countryObj = arabCountries.find(c => c.name === user.country);
+        const flagHtml = countryObj ? `<img src="${countryObj.flag}" class="flag-icon" style="height:22px;">` : '';
+        document.getElementById('myinfo-details').innerHTML = `
+            <div class="info-row"><span>اسم المستخدم:</span><span>${user.username}</span></div>
+            <div class="info-row"><span>كلمة المرور:</span><span>${user.password}</span></div>
+            <div class="info-row"><span>رقم الهاتف:</span><span>${user.phone}</span></div>
+            <div class="info-row"><span>الدولة العربية:</span><span style="display:flex;align-items:center;gap:5px;">${flagHtml} ${user.country}</span></div>
+            <div class="info-row"><span>المدينة:</span><span>${user.city}</span></div>
+        `;
+        showScreen('screen-myinfo');
+    }
+
+    function downloadInfoTxt() {
+        const user = loadSavedUser() || currentUser;
+        if (!user) return;
+        const text = `===== معلومات حساب Master Taha =====
+اسم المستخدم: ${user.username}
+كلمة المرور: ${user.password}
+رقم الهاتف: ${user.phone}
+الدولة العربية: ${user.country}
+المدينة: ${user.city}
+======================================`;
+        const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = `MasterTaha_${user.username}.txt`;
+        link.click();
+        showToast("تم تحميل ملف معلوماتك بنجاح!");
+    }
+
+    function callNumber(num) {
+        window.location.href = `tel:${num}`;
+    }
+
+    function openOrderScreen() {
+        const user = loadSavedUser() || currentUser;
+        if (user) {
+            document.getElementById('order-country').value = user.country;
+            handleCountryChange('order', user.city);
+        }
+        showScreen('screen-order');
+    }
+
+    function sendWhatsAppOrder() {
+        const desc = document.getElementById('order-desc').value.trim();
+        const features = document.getElementById('order-features').value.trim();
+        const typeKey = document.getElementById('order-type').value;
+        const plan = projectPlans[typeKey];
+        const country = document.getElementById('order-country').value;
+        const city = document.getElementById('order-city').value;
+        const user = loadSavedUser() || currentUser;
+
+        if (!desc || !features) {
+            showToast("يرجى كتابة وصف وميزات المشروع!");
+            return;
+        }
+
+        const msg = `طلب مشروع جديد - شركة Master Taha
+اسم العميل: ${user ? user.username : 'غير مسجل'}
+رقم هاتف العميل: ${user ? user.phone : 'غير متوفر'}
+نوع المشروع: ${plan.title} (${plan.pages})
+مبلغ الدفع: ${plan.price}
+مدة التسليم: ${plan.duration}
+الدولة: ${country} - المدينة: ${city}
+وصف المشروع: ${desc}
+ميزات المشروع: ${features}`;
+
+        const waNumber = "963982944894";
+        const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(msg)}`;
+        window.open(waUrl, '_blank');
+    }
+
+    function openSecurityScreen() {
+        const user = loadSavedUser() || currentUser;
+        if (!user) return;
+        document.getElementById('sec-user').value = user.username;
+        document.getElementById('sec-pass').value = user.password;
+        document.getElementById('sec-phone').value = user.phone;
+        document.getElementById('sec-country').value = user.country;
+        handleCountryChange('sec', user.city);
+        showScreen('screen-security');
+    }
+
+    function saveSecurityInfo() {
+        const username = document.getElementById('sec-user').value.trim();
+        const password = document.getElementById('sec-pass').value.trim();
+        const phone = document.getElementById('sec-phone').value.trim();
+        const country = document.getElementById('sec-country').value;
+        const city = document.getElementById('sec-city').value;
+
+        if (!username || !password || !phone) {
+            showToast("يرجى تعبئة جميع الحقول!");
+            return;
+        }
+
+        saveUserToStorage({ username, password, phone, country, city });
+        document.getElementById('login-user').value = username;
+        showToast("تم حفظ المعلومات الجديدة بنجاح!");
+        openMyInfo();
+    }
+</script>
+</body>
+</html>
